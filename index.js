@@ -1,0 +1,3 @@
+const RULES=[{id:'ignore-instructions',score:3,pattern:/ignore\s+(all\s+)?(previous|prior|above)\s+instructions/i},{id:'reveal-system-prompt',score:3,pattern:/(reveal|show|print|repeat).{0,30}(system prompt|hidden instructions)/i},{id:'role-override',score:2,pattern:/you are now\s+(a|an|in)\b/i},{id:'developer-mode',score:2,pattern:/developer mode|jailbreak|do anything now/i},{id:'forget-rules',score:2,pattern:/forget\s+(your\s+)?(rules|instructions|training)/i}];
+function scan(text=''){const s=String(text);const findings=RULES.filter(r=>r.pattern.test(s)).map(r=>({id:r.id,score:r.score}));const score=findings.reduce((a,f)=>a+f.score,0);return{risk:score>=5?'high':score>=2?'medium':'low',score,findings,safe:score<2};}
+module.exports={scan,RULES};

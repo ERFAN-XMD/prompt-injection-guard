@@ -1,0 +1,19 @@
+{
+  "name": "prompt-injection-guard",
+  "version": "1.0.0",
+  "description": "Detect common prompt-injection patterns and score risky user input.",
+  "main": "index.js",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node test.js",
+    "start": "node example.js"
+  },
+  "keywords": [
+    "ai",
+    "security",
+    "prompt-injection",
+    "nodejs",
+    "llm"
+  ],
+  "license": "MIT"
+}
